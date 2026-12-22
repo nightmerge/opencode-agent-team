@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.bak
+*.log
+__pycache__/
+node_modules/
+.opencode/
+config-snapshot/
+opencode.json
+opencode.jsonc
+opencode-backup-*/
+HANDOFF.md

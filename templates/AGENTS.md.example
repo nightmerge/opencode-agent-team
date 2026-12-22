@@ -1,0 +1,29 @@
+# Project working agreements
+
+Follow the project's own instructions and the user's task. Check `AGENTS.md`
+and `HANDOFF.md` if present. Read only what the task needs.
+
+## Work and verification
+
+- Keep changes focused. Ask before expanding scope or taking irreversible actions.
+- Verify changed behavior with a focused test. Inspect rendered results for UI work.
+- Keep secrets and private records out of code, prompts, reports and Git.
+
+## Documentation
+
+Respect the existing layout. For new projects keep `README.md`, `AGENTS.md`
+and `HANDOFF.md` at the root. Link relevant guides from the README.
+Create topics under `docs/` only when useful: `architecture.md`, `database.md`,
+`api.md`, `development.md`, `deployment.md`, `security.md`, `troubleshooting.md`
+and `decisions/` for major choices and their rationale.
+
+Update affected documentation in the same branch and PR as the code. Document
+public interfaces and explain non-obvious choices near the code. Check examples
+and links. Prefer links to repeated explanations.
+
+## Finish
+
+After code changes the orchestrator creates a short `AGENTS.md` if missing
+(file map, run and test commands) and replaces `HANDOFF.md` with fewer than
+30 lines covering completed work, next steps and unverified items. For
+questions alone, leave files unchanged. Report changes and verification gaps.
