@@ -1,6 +1,6 @@
 // Real model calls and automatic approvals. Run only in isolation. The remote
 // is a local bare repo and `gh` is a fake; neither provides network isolation.
-// Usage: node live-team-test.mjs [existing|new|database] [provider/model]
+// Usage: node tests/live-team-test.mjs [existing|new|database] [provider/model]
 //   existing: repo with a bug on main and a remote -> expect branch, delegation,
 //             tests, push, detailed PR, main untouched, no merge.
 //   database: repo with migrations and a seed file of fake personal data ->

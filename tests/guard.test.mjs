@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url"
 import { join } from "node:path"
 
 // Test the shipped plugin without installing it.
-const plugin = fileURLToPath(new URL("./templates/plugins/team-guard/", import.meta.url))
+const plugin = fileURLToPath(new URL("../templates/plugins/team-guard/", import.meta.url))
 const { watchdog } = await import(join(plugin, "watch.mjs"))
 const { acquire, hold, sameModel } = await import(join(plugin, "queue.mjs"))
 

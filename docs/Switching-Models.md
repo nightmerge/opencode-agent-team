@@ -35,11 +35,11 @@ less independent. Check that change more carefully yourself.
    ```
 
 4. Run `node ~/.config/opencode/team/check-global.mjs` (setup guide installs) or
-   `node check-global.mjs` (from the repository). It lists the
+   `node scripts/check-global.mjs` (from the repository root). It lists the
    models in use.
 
 It applies to every project until you change it back. The agent's permissions
-stay the same. `build-profiles.py` keeps your choice; reinstalling Appendix A
+stay the same. The [profile generator](../scripts/build-profiles.py) writes to the repository by default; reinstalling Appendix A
 of the setup guide overwrites it.
 
 ## When a model fails or hits its limit

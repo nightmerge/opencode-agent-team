@@ -125,26 +125,27 @@ So the backstops live outside OpenCode:
 
 1. **Branch protection on GitHub:** require a pull request and one human
    review for `main`, no bypass, no auto-merge. Example:
-   [`offline/default-branch.ruleset.json`](offline/default-branch.ruleset.json).
+   [default branch ruleset](../examples/github/default-branch.ruleset.json).
 2. **No automatic deployments:** turn off deploy-on-push and preview
    deployments you don't want on Railway, Vercel and similar. Deploy from a
    manual step, for example
-   [`offline/manual-release.yml.example`](offline/manual-release.yml.example)
+   [manual release checkpoint](../examples/github/manual-release.yml.example)
    (it only prints the reviewed commit; it deploys nothing).
 3. **Credentials:** keep production tokens out of your development shell and
    project folders. Use separate work and personal accounts.
 
-The two files in `offline/` are examples and are not installed anywhere.
+The files in [examples/github/](../examples/github/) are optional. Installation
+does not apply the ruleset or enable a GitHub Actions workflow.
 
 ## Checks
 
 From the repository root:
 
-- `node check-global.mjs`: no model calls. Tests loaded
+- `node scripts/check-global.mjs`: no model calls. Tests loaded
   rules including package runners, wrapped Git commands and routine development.
-- `node --test guard.test.mjs`: the plugin's Ollama queue
+- `node --test tests/guard.test.mjs`: the plugin's Ollama queue
   and watchdog.
-- `node live-team-test.mjs existing`: substitute `new` or
+- `node tests/live-team-test.mjs existing`: substitute `new` or
   `database` for the other scenarios. These use real model calls, fake `gh`
   and `--auto`. Use only synthetic data in an isolated environment. The checks
   cannot establish actual approvals, network isolation or absence of data

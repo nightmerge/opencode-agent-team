@@ -1,16 +1,52 @@
 # OpenCode Agent Team
 
-A reusable set of [OpenCode](https://opencode.ai/) profiles for taking a change from a brief to a pull request. One orchestrator coordinates six specialists. You choose the models, approve publication and merge the PR yourself.
+**Describe a feature once. Get a branch you can review, with code, tests, documentation and a clear account of what’s still unverified.**
 
-**[Setup guide](OpenCode-Agent-Team-Setup.md)** · [Choose models](Switching-Models.md) · [Release safeguards](Release-Safeguards.md) · [Team standard](OpenCode-Agent-Team-Standard.md)
+OpenCode Agent Team is a set of profiles and a plugin for [OpenCode](https://opencode.ai/). You work with one lead agent, the **orchestrator**. It brings in specialists for design, implementation, database work and review. You choose which models do the work and decide when to publish.
 
-## Try it
+**[Install the team](docs/OpenCode-Agent-Team-Setup.md#before-you-start)** · [Set up Ollama](docs/OpenCode-Agent-Team-Setup.md#set-up-ollama-for-muse-and-qwen4) · [Choose your models](docs/Switching-Models.md) · [Review permissions](docs/Release-Safeguards.md)
 
-Start in a disposable repository with synthetic data. For example:
+## What you can hand off
 
-> Add an optional phone field to the contacts form. Include a migration and tests. Have the local reviewer check the migration before wiring up the form. Keep the work local and show me the diff.
+> Customers want to add a phone number to their contact profile. Make it optional. Existing contacts must still load, and saving a blank number should work. Show me the changes before you push.
 
-The orchestrator works on a branch in the open folder. It assigns the database change to a local model, requests independent local review, then coordinates application code, tests and documentation. For a publishing task it asks before pushing and again before opening the PR.
+That small request touches a form, an API and a database. It also raises a question that’s easy to miss: what happens to contacts created before the new field existed?
+
+Here’s how the team is designed to handle it:
+
+1. **Plan the change.** The orchestrator reads your project instructions, finds the relevant code and creates a branch in the folder you already have open.
+2. **Check the migration first.** A local model drafts the schema change. A second local model checks existing rows, data loss and rollback before the application work depends on it.
+3. **Build and review.** The builder updates the form, API, tests and affected docs. A separate reviewer looks for regressions, including the blank-number case.
+4. **Hand it back.** You get a summary of the diff, tests run, review findings, migration risks and anything the team couldn’t verify. You can inspect it locally, request changes or approve a push and then a pull request.
+
+**You review and merge.** Deployment requires a separate decision.
+
+## Why use a team?
+
+| If you find yourself… | What changes |
+|---|---|
+| Repeating the same context in several chats | The orchestrator briefs each specialist and collects the results in one conversation. |
+| Remembering to ask for tests and docs at the end | Both are part of the implementation brief. Reviewers check them alongside the code. |
+| Asking the model that wrote the code to catch its own mistakes | Assign the review to a different model. Database changes have their own local review step. |
+| Switching between cloud and local tools | Set a model per role. Keep database work on Ollama and use your chosen providers for other tasks. |
+| Returning to a project after a week away | A short `HANDOFF.md` records what changed, what’s next and what still needs checking. |
+
+Small tasks can stay with the orchestrator. For a question or quick edit, you can also switch to OpenCode’s built-in Plan or Build. Those modes use their own permissions.
+
+## Get started
+
+The examples target **macOS, OpenCode V2, Node.js 20+, Git and Ollama**. Check model availability, memory requirements and provider costs before installing. Specialist calls can use additional quota.
+
+1. **Download and inspect.** Choose **Code → Download ZIP** on GitHub and unzip it, or clone the repository with Git. Review the [profiles](templates/agents/), [plugin](templates/plugins/team-guard/) and [safeguards](docs/Release-Safeguards.md).
+2. **Choose your models.** [Install Muse and Qwen4 with Ollama](docs/OpenCode-Agent-Team-Setup.md#set-up-ollama-for-muse-and-qwen4) and [check your provider IDs](docs/Switching-Models.md). Keep both local roles on locally served models.
+3. **Back up and install.** Follow the [setup guide](docs/OpenCode-Agent-Team-Setup.md#steps). The installation affects **all projects** using your global OpenCode configuration. Preserve any workplace policies.
+4. **Verify.** Reload OpenCode with `/reload` and run `node scripts/check-global.mjs` from the repository root. The checker compares installed settings against the example defaults. [Review differences](docs/Release-Safeguards.md#checks) before changing existing policies.
+
+For a first run, open a disposable project with synthetic data, choose **orchestrator** and try:
+
+> Find one untested edge case. Add a regression test, run it, and explain the result. Keep all changes local.
+
+## Who does what?
 
 | Profile | Responsibility | Example model |
 |---|---|---|
@@ -22,32 +58,39 @@ The orchestrator works on a branch in the open folder. It assigns the database c
 | `team-database` | Schema, queries, migrations and local data | Qwen4 via Ollama |
 | `team-local` | Private analysis and independent database review | Muse via Ollama |
 
-## Get started
+The bundled plugin queues local model requests so they run one at a time. Its watchdog can notify you on macOS after five minutes without progress. Model switching is manual. [See the workflow diagram](docs/OpenCode-Agent-Team-Standard.md#global-opencode--from-prompt-to-output).
 
-1. Download the repository or clone it with Git. Review the [profiles](templates/agents/), [plugin](templates/plugins/team-guard/) and [permissions](Release-Safeguards.md) before installing.
-2. Check the [prerequisites](OpenCode-Agent-Team-Setup.md#before-you-start) and [set up Ollama for Muse and Qwen4](OpenCode-Agent-Team-Setup.md#set-up-ollama-for-muse-and-qwen4). The examples target macOS, OpenCode V2, Node.js 20+ and Git. Keep the two local roles on locally served models.
-3. Follow the [installation steps](OpenCode-Agent-Team-Setup.md#steps). Installation affects **all projects** using your global OpenCode config. Back it up first and preserve workplace policies.
-4. Reload OpenCode and run `node check-global.mjs` from this directory. The checker evaluates the installed configuration, including the example Build/Plan default. A different global policy or model can change the results.
-
-### Privacy and approvals
+## What stays under your control
 
 **A local database agent does not make the whole session private.** Results can reach a cloud parent. Search, shell output, diffs and scripts can expose data. For sensitive projects, select a local parent before typing, use only local specialists, isolate the environment and keep production credentials out of reach.
 
-The rules cover common command forms. They cannot guarantee isolation or stop arbitrary scripts. Build and Plan have separate permissions. Enforce branch protection and deployment controls at the provider. The [offline examples](offline/) are inert unless installed separately.
+The team requests separate approvals for pushes, PR creation, live database operations and deployments. Choose **Allow once**. The rules match common commands; arbitrary scripts can bypass them. Prisma and EF Core migrations can read a connection string without revealing the destination. Verify the target before running them.
+
+Use branch protection and deployment controls at the provider. The [GitHub examples](examples/github/) are optional. Installing the team leaves your repository settings and workflows untouched.
+
+## Repository map
+
+| Folder | What you’ll find |
+|---|---|
+| [docs/](docs/) | Installation, model selection, team workflow and safety limits |
+| [templates/](templates/) | Files to install: agent profiles, plugin, example config and shared instructions |
+| [scripts/](scripts/) | Profile and guide generators, plus the installed configuration checker |
+| [tests/](tests/) | Local plugin tests and optional end-to-end trials |
+| [examples/github/](examples/github/) | A sample default-branch ruleset and manual release checkpoint |
 
 ## Develop and test
 
 From the repository root, these commands need no model calls or global installation:
 
 ```sh
-node --test guard.test.mjs
-python3 build-profiles.py
-python3 build-guide.py
+node --test tests/guard.test.mjs
+python3 scripts/build-profiles.py
+python3 scripts/build-guide.py
 git diff
 ```
 
-Edit `build-profiles.py` for role and permission changes, `build-guide.py` for setup prose, and `templates/plugins/team-guard/` for the Ollama queue and idle watchdog. The generators write repository files by default. Review generated changes before committing. Keep personal model overrides and credentials outside this repository.
+Edit `scripts/build-profiles.py` for role and permission changes, `scripts/build-guide.py` for setup prose, and `templates/plugins/team-guard/` for the Ollama queue and idle watchdog. The generators write repository files by default. Review generated changes before committing. Keep personal model overrides and credentials outside this repository.
 
-The optional `live-team-test.mjs` uses **real model calls and automatic approvals**. It creates disposable repositories with a local remote and a fake GitHub CLI. Run it only in an isolated environment without production credentials. See [checks and limitations](Release-Safeguards.md#checks).
+The optional `tests/live-team-test.mjs` uses **real model calls and automatic approvals**. It creates disposable repositories with a local remote and a fake GitHub CLI. Run it only in an isolated environment without production credentials. See [checks and limitations](docs/Release-Safeguards.md#checks).
 
-For removal or recovery, follow [Undo](OpenCode-Agent-Team-Setup.md#undo).
+For removal or recovery, follow [Undo](docs/OpenCode-Agent-Team-Setup.md#undo).
