@@ -25,7 +25,7 @@ The orchestrator works on a branch in the open folder. It assigns the database c
 ## Get started
 
 1. Download the repository or clone it with Git. Review the [profiles](templates/agents/), [plugin](templates/plugins/team-guard/) and [permissions](Release-Safeguards.md) before installing.
-2. Check the [prerequisites](OpenCode-Agent-Team-Setup.md#before-you-start). The examples target macOS, OpenCode V2, Node.js 20+, Git and Ollama. Check `opencode models` and substitute available models. Keep the two local roles on locally served models.
+2. Check the [prerequisites](OpenCode-Agent-Team-Setup.md#before-you-start) and [set up Ollama for Muse and Qwen4](OpenCode-Agent-Team-Setup.md#set-up-ollama-for-muse-and-qwen4). The examples target macOS, OpenCode V2, Node.js 20+ and Git. Keep the two local roles on locally served models.
 3. Follow the [installation steps](OpenCode-Agent-Team-Setup.md#steps). Installation affects **all projects** using your global OpenCode config. Back it up first and preserve workplace policies.
 4. Reload OpenCode and run `node check-global.mjs` from this directory. The checker evaluates the installed configuration, including the example Build/Plan default. A different global policy or model can change the results.
 

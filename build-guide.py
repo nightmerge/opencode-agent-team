@@ -221,14 +221,7 @@ finishing or opening the PR. These are instructions, with no extra approvals.
   with `gh auth login` and check with `gh auth status`. Agents never sign in for
   you. Check the remote, default branch and push access. Without `gh` or
   access, request a local PR draft instead.
-- **Ollama 0.40.25 or newer** at `http://127.0.0.1:11434`, with both models:
-
-  ```bash
-  ollama pull qwen4:35b-a3b
-  ollama pull muse-glimmer-1.5
-  ```
-
-  Set `OLLAMA_CONTEXT_LENGTH=65536` to match `opencode.json`.
+- **Ollama 0.40.25 or newer:** [install and check both local models](#set-up-ollama-for-muse-and-qwen4).
 - **Providers:** connect the providers you intend to use. For the example
   OpenAI and Claude Agent profiles, check the models exist:
 
@@ -240,6 +233,75 @@ finishing or opening the PR. These are instructions, with no extra approvals.
   the agent files.
 - **At work:** check which AI providers and accounts your organisation allows
   for work code before using cloud models on it.
+
+## Set up Ollama for Muse and Qwen4
+
+Muse Glimmer 1.5 is the default for Build, Plan and `team-local`. Qwen4
+handles `team-database`. These downloads use roughly 54 GB of disk space
+combined. Allow extra space for updates. Memory needs depend on context size.
+
+### 1. Install and start Ollama
+
+[Download Ollama for macOS](https://ollama.com/download/mac), drag it into
+Applications and open it. Accept the prompt to install the command-line tool
+if offered. Open a new Terminal window and check the local server:
+
+```bash
+ollama --version
+curl -fsS http://127.0.0.1:11434/api/version
+```
+
+The second command should return a version in JSON. If the connection fails,
+open Ollama. For a CLI-only installation, leave `ollama serve` running in a
+separate terminal instead. Use one server at a time. The bundled plugin
+expects the local server on port 11434. No cloud API key is needed for these
+local models.
+
+### 2. Download and test one model at a time
+
+```bash
+ollama pull muse-glimmer-1.5:latest
+ollama pull qwen4:35b-a3b
+ollama list
+```
+
+Confirm both tags appear. For an optional smoke test, ask each model a
+short question. `ollama stop` frees memory and keeps the download on disk.
+Only stop a model when no other session is using it.
+
+```bash
+ollama run muse-glimmer-1.5:latest "What is 2 + 2?"
+ollama stop muse-glimmer-1.5:latest
+ollama run qwen4:35b-a3b "What is 2 + 2?"
+ollama stop qwen4:35b-a3b
+```
+
+If a tag cannot be found, check the spelling and update Ollama. Check
+model availability before continuing with the example profiles.
+
+### 3. Match the context size
+
+The example config uses 65,536 tokens. If memory permits, set the Ollama
+app's context length to 64K in Settings. Alternatively, quit the Mac app,
+run `launchctl setenv OLLAMA_CONTEXT_LENGTH 65536` and reopen it. For a
+CLI-only server, start it with `OLLAMA_CONTEXT_LENGTH=65536 ollama serve`.
+Check `ollama ps` while a model is loaded. If memory is tight, use a smaller
+context and match both `limit.context` values under `providers.ollama.models`
+in `opencode.json` after installation. Keep `limit.output` below the context.
+
+### 4. Verify OpenCode access
+
+Follow the [installation steps](#steps) below, then run:
+
+```bash
+opencode models | grep -E '^ollama/(muse-glimmer-1[.]5:latest|qwen4:35b-a3b)$'
+```
+
+Expect **both** `ollama/muse-glimmer-1.5:latest` and `ollama/qwen4:35b-a3b`.
+If either is missing, compare `ollama list` with the tags in the installed
+config, check the server URL above and use `/reload` in OpenCode. Try Plan
+with `/models` and a non-sensitive question. Switching the parent model
+leaves specialist choices unchanged; see [Switching models](Switching-Models.md).
 
 ## Steps
 
