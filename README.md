@@ -1,3 +1,5 @@
+![OpenCode Agent Team: describe it once, review one branch](docs/images/repo-banner.png)
+
 # OpenCode Agent Team
 
 **Describe a feature once. Get a branch you can review, with code, tests, documentation and a clear account of what’s still unverified.**
@@ -94,3 +96,7 @@ Edit `scripts/build-profiles.py` for role and permission changes, `scripts/build
 The optional `tests/live-team-test.mjs` uses **real model calls and automatic approvals**. It creates disposable repositories with a local remote and a fake GitHub CLI. Run it only in an isolated environment without production credentials. See [checks and limitations](docs/Release-Safeguards.md#checks).
 
 For removal or recovery, follow [Undo](docs/OpenCode-Agent-Team-Setup.md#undo).
+
+## License
+
+[MIT](LICENSE)
