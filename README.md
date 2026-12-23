@@ -35,6 +35,18 @@ Here’s how the team is designed to handle it:
 
 Small tasks can stay with the orchestrator. For a question or quick edit, you can also switch to OpenCode’s built-in Plan or Build. Those modes use their own permissions.
 
+## Optional skills
+
+Give the planner, developer and reviewer the same quality standards without
+repeating them in every prompt. Each skill is one Markdown file with five
+principles. Use any of them with Build, Plan or the full team.
+
+- [Clean code](skills/clean-code/SKILL.md) helps the next developer understand and safely change a business rule.
+- [Premium design](skills/premium-design/SKILL.md) guides attention, interaction and recovery when something goes wrong.
+- [Software architecture](skills/software-architecture/SKILL.md) helps teams choose a simple design and check likely failures.
+
+[Install or customize the skills](skills/README.md) independently of the team.
+
 ## Get started
 
 The examples target **macOS, OpenCode V2, Node.js 20+, Git and Ollama**. Check model availability, memory requirements and provider costs before installing. Specialist calls can use additional quota.
@@ -75,6 +87,7 @@ Use branch protection and deployment controls at the provider. The [GitHub examp
 | Folder | What you’ll find |
 |---|---|
 | [docs/](docs/) | Installation, model selection, team workflow and safety limits |
+| [skills/](skills/) | Optional standards for code, interface design and architecture |
 | [templates/](templates/) | Files to install: agent profiles, plugin, example config and shared instructions |
 | [scripts/](scripts/) | Profile and guide generators, plus the installed configuration checker |
 | [tests/](tests/) | Local plugin tests and optional end-to-end trials |
