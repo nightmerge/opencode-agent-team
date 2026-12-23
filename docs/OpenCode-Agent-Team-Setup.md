@@ -91,6 +91,13 @@ output out of reports. Common copies from `.env` are blocked. EF Core
 is **proposed, not built**. See [client shortcuts](Release-Safeguards.md#client-shortcuts).
 **For private data**, start with the isolation steps in rule 6.
 
+## Optional skills
+
+The [shared skills](../skills/README.md) give planning, implementation and
+review a common standard for readable code, interface design and architecture.
+Install any of them separately for one project or globally. Appendix A leaves
+your skills unchanged.
+
 ## Switching models
 
 Every agent, its default and its backup models on one page:
