@@ -220,7 +220,8 @@ finishing or opening the PR. These are instructions, with no extra approvals.
 ## Before you start
 
 - **macOS:** choose local models that fit available memory at your context size.
-- **OpenCode 2.6.6 or newer**, including the command line (`opencode --version`).
+- **OpenCode 2.6.6 or newer**, including the command line:
+  [install it and connect your providers](#install-opencode-and-connect-providers).
 - **Node.js 20 or newer** (`node --version`). Python 3 is only needed to
   regenerate profiles or the guide from the repository sources.
 - **Git** with a public-safe commit identity, such as a GitHub noreply address.
@@ -229,7 +230,7 @@ finishing or opening the PR. These are instructions, with no extra approvals.
   you. Check the remote, default branch and push access. Without `gh` or
   access, request a local PR draft instead.
 - **Ollama 0.40.25 or newer:** [install and check both local models](#set-up-ollama-for-muse-and-qwen4).
-- **Providers:** connect the providers you intend to use. For the example
+- **Providers:** [connect the ones you intend to use](#install-opencode-and-connect-providers). For the example
   OpenAI and Claude Agent profiles, check the models exist:
 
   ```bash
@@ -240,6 +241,49 @@ finishing or opening the PR. These are instructions, with no extra approvals.
   the agent files.
 - **At work:** check which AI providers and accounts your organisation allows
   for work code before using cloud models on it.
+
+## Install OpenCode and connect providers
+
+Already have OpenCode and your providers working? Skip to
+[Ollama](#set-up-ollama-for-muse-and-qwen4).
+
+1. **Install OpenCode.** With [Node.js](https://nodejs.org/) installed:
+
+   ```bash
+   npm install -g @opencode/cli
+   opencode --version
+   ```
+
+   The [OpenCode docs](https://opencode.ai/docs/) list other install methods
+   and the desktop app.
+2. **Connect Claude.** Claude Agent runs Claude Code on your Mac and can use
+   your Claude plan. Use 2.1.354 or newer for Opus 5.6 and Sonnet 5.6:
+
+   ```bash
+   npm install -g @anthropic-ai/claude-code@latest
+   claude auth login
+   ```
+
+   Start `opencode`, run `/connect` and select **Claude Agent**.
+3. **Connect OpenAI.** Run `/connect` again and select **OpenAI**. Sign in with
+   a ChatGPT Plus or Pro plan, or use an API key, which is billed separately.
+4. **Check each provider.** In a project without private data, pick one of its
+   models with `/models` and send `Hello`.
+
+Using something else? `/connect` lists other providers; see the
+[provider docs](https://opencode.ai/docs/providers/). Then
+[change the model](#switching-models) in the profiles that need it.
+
+**Cloud providers are optional.** To run only on Ollama, change the `model:`
+line in all five profiles that use cloud models: `orchestrator`,
+`team-architect`, `team-builder`, `team-reviewer` and `team-researcher`.
+
+Enter API keys only when OpenCode asks for them. Keep them out of chats,
+project files and Git.
+
+**New Claude model missing?** Update Claude Code, send a short message in a new
+chat using a Claude model, then reopen `/models`. Sending the message can
+refresh OpenCode's saved list.
 
 ## Set up Ollama for Muse and Qwen4
 
