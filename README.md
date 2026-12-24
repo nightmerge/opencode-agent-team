@@ -6,7 +6,7 @@
 
 OpenCode Agent Team is a set of profiles and a plugin for [OpenCode](https://opencode.ai/). You work with one lead agent, the **orchestrator**. It brings in specialists for design, implementation, database work and review. You choose which models do the work and decide when to publish.
 
-**[Install the team](docs/OpenCode-Agent-Team-Setup.md#before-you-start)** · [Set up Ollama](docs/OpenCode-Agent-Team-Setup.md#set-up-ollama-for-muse-and-qwen4) · [Choose your models](docs/Switching-Models.md) · [Review permissions](docs/Release-Safeguards.md)
+**[Install the team](docs/OpenCode-Agent-Team-Setup.md#before-you-start)** · [Install OpenCode](docs/OpenCode-Agent-Team-Setup.md#install-opencode-and-connect-providers) · [Set up Ollama](docs/OpenCode-Agent-Team-Setup.md#set-up-ollama-for-muse-and-qwen4) · [Choose your models](docs/Switching-Models.md) · [Review permissions](docs/Release-Safeguards.md)
 
 ## What you can hand off
 
@@ -52,7 +52,7 @@ principles. Use any of them with Build, Plan or the full team.
 The examples target **macOS, OpenCode V2, Node.js 20+, Git and Ollama**. Check model availability, memory requirements and provider costs before installing. Specialist calls can use additional quota.
 
 1. **Download and inspect.** Choose **Code → Download ZIP** on GitHub and unzip it, or clone the repository with Git. Review the [profiles](templates/agents/), [plugin](templates/plugins/team-guard/) and [safeguards](docs/Release-Safeguards.md).
-2. **Choose your models.** [Install Muse and Qwen4 with Ollama](docs/OpenCode-Agent-Team-Setup.md#set-up-ollama-for-muse-and-qwen4) and [check your provider IDs](docs/Switching-Models.md). Keep both local roles on locally served models.
+2. **Choose your models.** [Install OpenCode and connect your providers](docs/OpenCode-Agent-Team-Setup.md#install-opencode-and-connect-providers), [install Muse and Qwen4 with Ollama](docs/OpenCode-Agent-Team-Setup.md#set-up-ollama-for-muse-and-qwen4), then [check your provider IDs](docs/Switching-Models.md). Keep both local roles on locally served models.
 3. **Back up and install.** Follow the [setup guide](docs/OpenCode-Agent-Team-Setup.md#steps). The installation affects **all projects** using your global OpenCode configuration. Preserve any workplace policies.
 4. **Verify.** Reload OpenCode with `/reload` and run `node scripts/check-global.mjs` from the repository root. The checker compares installed settings against the example defaults. [Review differences](docs/Release-Safeguards.md#checks) before changing existing policies.
 
